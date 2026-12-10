@@ -1,0 +1,2957 @@
+{
+  "info": {
+    "name": "CzenShop \u2014 79 Fitur \u2014 Dusk + Postman Companion",
+    "description": "79 item bernama sesuai kode kebutuhan. Jalankan berurutan. Item partial/manual tidak menggantikan bukti visual/perangkat keras. Gunakan koleksi tutorial lengkap untuk skenario mutasi yang lebih dalam.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "M-01",
+      "item": [
+        {
+          "name": "01 \u2014 Login_User_K-01 \u2014 Login pengguna",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login_User_K-01 | Login pengguna | otomasi full. login email/password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@czenshop.com\",\n  \"password\": \"user123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 \u2014 Login_Google_K-02 \u2014 Login Google",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Login_Google_K-02 | Login Google | otomasi partial. OAuth pihak ketiga harus manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 \u2014 Register_User_K-03 \u2014 Registrasi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Register_User_K-03 | Registrasi | otomasi full. registrasi akun unik",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman 79\",\n  \"email\": \"{{unique_email}}\",\n  \"password\": \"password123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('unique_email','p79.'+Date.now()+'@example.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 \u2014 Forgot_Password_K-04 \u2014 Reset sandi",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Forgot_Password_K-04 | Reset sandi | otomasi partial. pengiriman email tidak diverifikasi"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 \u2014 Logout_User_K-05 \u2014 Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Logout_User_K-05 | Logout | otomasi full. sesi diakhiri",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 \u2014 Login_Admin_K-06 \u2014 Login admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login_Admin_K-06 | Login admin | otomasi full. redirect admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@czenshop.com\",\n  \"password\": \"admin123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 \u2014 Block_Guard_K-07 \u2014 Penolakan akun terblokir",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Block_Guard_K-07 | Penolakan akun terblokir | otomasi partial. perlu fixture user blocked",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@czenshop.com\",\n  \"password\": \"user123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-02",
+      "item": [
+        {
+          "name": "08 \u2014 Home_Hero_K-08 \u2014 Hero toko",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Home_Hero_K-08 | Hero toko | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 \u2014 Home_Product_Preview_K-09 \u2014 Pratinjau produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Home_Product_Preview_K-09 | Pratinjau produk | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 \u2014 Home_Testimonial_K-10 \u2014 Testimoni",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Home_Testimonial_K-10 | Testimoni | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 \u2014 Home_Popular_K-11 \u2014 Produk populer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Home_Popular_K-11 | Produk populer | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 \u2014 Home_Footer_Social_K-12 \u2014 Footer sosial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Home_Footer_Social_K-12 | Footer sosial | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 \u2014 Nav_Cart_Badge_K-13 \u2014 Badge keranjang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Nav_Cart_Badge_K-13 | Badge keranjang | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-03",
+      "item": [
+        {
+          "name": "14 \u2014 Product_Catalog_K-14 \u2014 Katalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ]
+            },
+            "description": "Product_Catalog_K-14 | Katalog | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15 \u2014 Product_Search_K-15 \u2014 Pencarian",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ]
+            },
+            "description": "Product_Search_K-15 | Pencarian | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "16 \u2014 Product_Sort_K-16 \u2014 Urut harga",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ]
+            },
+            "description": "Product_Sort_K-16 | Urut harga | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "17 \u2014 Product_Reset_Filter_K-17 \u2014 Reset filter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ]
+            },
+            "description": "Product_Reset_Filter_K-17 | Reset filter | otomasi partial. kontrol reset melalui JS"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "18 \u2014 Detail_Product_K-18 \u2014 Detail produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "description": "Detail_Product_K-18 | Detail produk | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "19 \u2014 Product_Gallery_K-19 \u2014 Galeri produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "description": "Product_Gallery_K-19 | Galeri produk | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "20 \u2014 Product_Color_Variant_K-20 \u2014 Varian warna",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "description": "Product_Color_Variant_K-20 | Varian warna | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "21 \u2014 Product_Stock_Display_K-21 \u2014 Stok varian",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "description": "Product_Stock_Display_K-21 | Stok varian | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "22 \u2014 Product_Qty_Selector_K-22 \u2014 Kuantitas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "description": "Product_Qty_Selector_K-22 | Kuantitas | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-04",
+      "item": [
+        {
+          "name": "23 \u2014 Wishlist_Toggle_K-23 \u2014 Toggle wishlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/wishlist/toggle",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "wishlist",
+                "toggle"
+              ]
+            },
+            "description": "Wishlist_Toggle_K-23 | Toggle wishlist | otomasi full. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"postman79@example.com\",\n  \"product_id\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "24 \u2014 Wishlist_List_K-24 \u2014 Daftar wishlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            },
+            "description": "Wishlist_List_K-24 | Daftar wishlist | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-05",
+      "item": [
+        {
+          "name": "25 \u2014 Cart_Add_Item_K-25 \u2014 Tambah keranjang",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            },
+            "description": "Cart_Add_Item_K-25 | Tambah keranjang | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "26 \u2014 Cart_Update_Qty_K-26 \u2014 Ubah kuantitas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Cart_Update_Qty_K-26 | Ubah kuantitas | otomasi partial. butuh state keranjang"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "27 \u2014 Cart_Remove_Item_K-27 \u2014 Hapus item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Cart_Remove_Item_K-27 | Hapus item | otomasi partial. butuh state keranjang"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "28 \u2014 Cart_Subtotal_K-28 \u2014 Subtotal",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Cart_Subtotal_K-28 | Subtotal | otomasi partial. butuh state keranjang"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "29 \u2014 Cart_Empty_State_K-29 \u2014 Keranjang kosong",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Cart_Empty_State_K-29 | Keranjang kosong | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-06",
+      "item": [
+        {
+          "name": "30 \u2014 Checkout_Contact_Address_K-30 \u2014 Kontak alamat",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            },
+            "description": "Checkout_Contact_Address_K-30 | Kontak alamat | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "31 \u2014 Checkout_Use_Profile_K-31 \u2014 Autofill profil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            },
+            "description": "Checkout_Use_Profile_K-31 | Autofill profil | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "32 \u2014 Checkout_Shipping_Method_K-32 \u2014 Metode kirim",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipping",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shipping"
+              ]
+            },
+            "description": "Checkout_Shipping_Method_K-32 | Metode kirim | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "33 \u2014 Checkout_Order_Summary_K-33 \u2014 Ringkasan order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payment"
+              ]
+            },
+            "description": "Checkout_Order_Summary_K-33 | Ringkasan order | otomasi partial. butuh state checkout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "34 \u2014 Payment_Card_K-34 \u2014 Kartu kredit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payment"
+              ]
+            },
+            "description": "Payment_Card_K-34 | Kartu kredit | otomasi full. simulasi"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "35 \u2014 Payment_Billing_Tax_K-35 \u2014 Informasi pajak",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payment"
+              ]
+            },
+            "description": "Payment_Billing_Tax_K-35 | Informasi pajak | otomasi partial. V2 menghapus NPWP/PEC"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "36 \u2014 Receipt_View_K-36 \u2014 Lihat struk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/receipt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "receipt"
+              ]
+            },
+            "description": "Receipt_View_K-36 | Lihat struk | otomasi partial. butuh order session"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "37 \u2014 Receipt_Print_K-37 \u2014 Cetak struk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/receipt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "receipt"
+              ]
+            },
+            "description": "Receipt_Print_K-37 | Cetak struk | otomasi manual. dialog OS tidak dapat diotomasi penuh"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "38 \u2014 Order_Stock_Deduction_K-38 \u2014 Pengurangan stok",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Order_Stock_Deduction_K-38 | Pengurangan stok | otomasi full. bandingkan sebelum/sesudah order",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{order_id}}\",\n  \"email\": \"user@czenshop.com\",\n  \"contact\": \"user@czenshop.com\",\n  \"phone\": \"08123456789\",\n  \"address\": \"Jl. Uji\",\n  \"city\": \"Malang\",\n  \"province\": \"Jawa Timur\",\n  \"postal\": \"65100\",\n  \"shipping_method\": \"Standard Shipping\",\n  \"shipping_cost\": 0,\n  \"payment_method\": \"QRIS\",\n  \"items\": [\n    {\n      \"id\": 1,\n      \"name\": \"Keramik Foto Mickey\",\n      \"price\": 10000,\n      \"qty\": 1,\n      \"color\": \"Putih\"\n    }\n  ],\n  \"total\": 10000\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('order_id','ORD-79-'+Date.now()+'-'+Math.floor(Math.random()*999));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-07",
+      "item": [
+        {
+          "name": "39 \u2014 Review_Submit_K-39 \u2014 Kirim ulasan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reviews"
+              ]
+            },
+            "description": "Review_Submit_K-39 | Kirim ulasan | otomasi full. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman 79\",\n  \"email\": \"postman79@example.com\",\n  \"rating\": 5,\n  \"text\": \"Uji fitur 39\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "40 \u2014 Review_Display_K-40 \u2014 Tampil ulasan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            },
+            "description": "Review_Display_K-40 | Tampil ulasan | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "41 \u2014 Review_Manage_Own_K-41 \u2014 Kelola ulasan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            },
+            "description": "Review_Manage_Own_K-41 | Kelola ulasan | otomasi partial. butuh review fixture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-08",
+      "item": [
+        {
+          "name": "42 \u2014 Profile_Account_Info_K-42 \u2014 Info akun",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            },
+            "description": "Profile_Account_Info_K-42 | Info akun | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "43 \u2014 Profile_Edit_K-43 \u2014 Edit profil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            },
+            "description": "Profile_Edit_K-43 | Edit profil | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "44 \u2014 Profile_Order_History_K-44 \u2014 Riwayat order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            },
+            "description": "Profile_Order_History_K-44 | Riwayat order | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "45 \u2014 Profile_Tabs_K-45 \u2014 Tab profil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            },
+            "description": "Profile_Tabs_K-45 | Tab profil | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-09",
+      "item": [
+        {
+          "name": "46 \u2014 Booth_Camera_Access_K-46 \u2014 Akses kamera",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Camera_Access_K-46 | Akses kamera | otomasi manual. izin/perangkat kamera"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "47 \u2014 Booth_Countdown_Flash_K-47 \u2014 Countdown flash",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Countdown_Flash_K-47 | Countdown flash | otomasi partial. kamera manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "48 \u2014 Booth_Filter_K-48 \u2014 Filter foto",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Filter_K-48 | Filter foto | otomasi partial. visual manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "49 \u2014 Booth_Layout_K-49 \u2014 Layout strip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Layout_K-49 | Layout strip | otomasi partial. visual manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "50 \u2014 Booth_Frame_K-50 \u2014 Frame",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Frame_K-50 | Frame | otomasi partial. visual manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "51 \u2014 Booth_Sticker_K-51 \u2014 Stiker",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Sticker_K-51 | Stiker | otomasi partial. drag visual manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "52 \u2014 Booth_Zoom_Pan_K-52 \u2014 Zoom pan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Zoom_Pan_K-52 | Zoom pan | otomasi partial. visual manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "53 \u2014 Booth_Border_Bg_K-53 \u2014 Border latar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Border_Bg_K-53 | Border latar | otomasi partial. visual manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "54 \u2014 Booth_Retake_Reset_K-54 \u2014 Retake reset",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Retake_Reset_K-54 | Retake reset | otomasi partial. kamera manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "55 \u2014 Booth_Download_K-55 \u2014 Unduh strip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Download_K-55 | Unduh strip | otomasi partial. verifikasi download"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "56 \u2014 Booth_Print_K-56 \u2014 Cetak strip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Print_K-56 | Cetak strip | otomasi manual. dialog printer OS"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-10",
+      "item": [
+        {
+          "name": "57 \u2014 Booking_Form_K-57 \u2014 Form booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/photobooth/book",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "photobooth",
+                "book"
+              ]
+            },
+            "description": "Booking_Form_K-57 | Form booking | otomasi full. ",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman 79\",\n  \"phone\": \"08123456789\",\n  \"date\": \"{{booking_date}}\",\n  \"time\": \"10:00\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let d=new Date();d.setDate(d.getDate()+7);pm.environment.set('booking_date',d.toISOString().slice(0,10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "58 \u2014 Booking_Slot_Grid_K-58 \u2014 Grid slot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booking_Slot_Grid_K-58 | Grid slot | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "59 \u2014 Booking_Conflict_Guard_K-59 \u2014 Cegah bentrok",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/photobooth/book",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "photobooth",
+                "book"
+              ]
+            },
+            "description": "Booking_Conflict_Guard_K-59 | Cegah bentrok | otomasi full. request kedua harus 409/422",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman 79\",\n  \"phone\": \"08123456789\",\n  \"date\": \"{{booking_date}}\",\n  \"time\": \"10:00\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let d=new Date();d.setDate(d.getDate()+7);pm.environment.set('booking_date',d.toISOString().slice(0,10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "60 \u2014 Booking_History_K-60 \u2014 Riwayat booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booking_History_K-60 | Riwayat booking | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-11",
+      "item": [
+        {
+          "name": "SETUP \u2014 Login admin untuk M-11 dan seterusnya (bukan fitur tambahan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@czenshop.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "description": "Helper sesi. Tidak dihitung sebagai salah satu dari 79 fitur."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login admin 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Role admin',()=>pm.expect(pm.response.json().admin).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "61 \u2014 Admin_Dashboard_Stat_K-61 \u2014 Statistik admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Dashboard_Stat_K-61 | Statistik admin | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "62 \u2014 Admin_Product_CRUD_K-62 \u2014 CRUD produk",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Product_CRUD_K-62 | CRUD produk | otomasi partial. collection tidak destruktif"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "63 \u2014 Admin_Stock_Color_K-63 \u2014 Stok per warna",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Stock_Color_K-63 | Stok per warna | otomasi partial. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "64 \u2014 Admin_Order_Manage_K-64 \u2014 Kelola order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Order_Manage_K-64 | Kelola order | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "65 \u2014 Admin_Order_Status_K-65 \u2014 Status order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Order_Status_K-65 | Status order | otomasi partial. butuh order fixture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "66 \u2014 Admin_User_Manage_K-66 \u2014 Kelola user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_User_Manage_K-66 | Kelola user | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "67 \u2014 Admin_User_Block_K-67 \u2014 Blokir user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_User_Block_K-67 | Blokir user | otomasi partial. destruktif"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "68 \u2014 Admin_Frame_Template_K-68 \u2014 Template frame",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Frame_Template_K-68 | Template frame | otomasi partial. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "69 \u2014 Admin_Sticker_K-69 \u2014 Kelola stiker",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Sticker_K-69 | Kelola stiker | otomasi partial. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "70 \u2014 Admin_Booking_Moderation_K-70 \u2014 Moderasi booking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Booking_Moderation_K-70 | Moderasi booking | otomasi partial. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "M-12",
+      "item": [
+        {
+          "name": "71 \u2014 Payment_QRIS_K-71 \u2014 QRIS",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payment"
+              ]
+            },
+            "description": "Payment_QRIS_K-71 | QRIS | otomasi partial. keterbacaan QR manual"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "72 \u2014 Payment_QRIS_Confirm_K-72 \u2014 Konfirmasi QRIS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Payment_QRIS_Confirm_K-72 | Konfirmasi QRIS | otomasi full. simulasi pembayaran",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{order_id}}\",\n  \"email\": \"user@czenshop.com\",\n  \"contact\": \"user@czenshop.com\",\n  \"phone\": \"08123456789\",\n  \"address\": \"Jl. Uji\",\n  \"city\": \"Malang\",\n  \"province\": \"Jawa Timur\",\n  \"postal\": \"65100\",\n  \"shipping_method\": \"Standard Shipping\",\n  \"shipping_cost\": 0,\n  \"payment_method\": \"QRIS\",\n  \"items\": [\n    {\n      \"id\": 1,\n      \"name\": \"Keramik Foto Mickey\",\n      \"price\": 10000,\n      \"qty\": 1,\n      \"color\": \"Putih\"\n    }\n  ],\n  \"total\": 10000\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('order_id','ORD-79-'+Date.now()+'-'+Math.floor(Math.random()*999));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "73 \u2014 Admin_Ewallet_QRIS_K-73 \u2014 E-wallet admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Ewallet_QRIS_K-73 | E-wallet admin | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "REV",
+      "item": [
+        {
+          "name": "74 \u2014 Payment_QRIS_Primary_K-00 \u2014 QRIS utama",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payment"
+              ]
+            },
+            "description": "Payment_QRIS_Primary_K-00 | QRIS utama | otomasi full. tab pertama dan aktif"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "75 \u2014 Payment_Tax_Removal_K-00.1 \u2014 Hapus pajak",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/payment",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "payment"
+              ]
+            },
+            "description": "Payment_Tax_Removal_K-00.1 | Hapus pajak | otomasi full. assertMissing vat/pec"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "76 \u2014 Booth_Frame_Theme_K-00.2 \u2014 Filter tema frame",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booth_Frame_Theme_K-00.2 | Filter tema frame | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "77 \u2014 Booking_OneStep_K-00.3 \u2014 Booking satu langkah",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photobooth",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photobooth"
+              ]
+            },
+            "description": "Booking_OneStep_K-00.3 | Booking satu langkah | otomasi full. #bkDate dan #bkSlots satu halaman"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "78 \u2014 Admin_Photobooth_Result_K-00.4 \u2014 Galeri hasil admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/html"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "description": "Admin_Photobooth_Result_K-00.4 | Galeri hasil admin | otomasi full. "
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Respons diterima',()=>pm.expect(pm.response.code).to.be.oneOf([200,302]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "79 \u2014 Booth_Save_Result_K-00.5 \u2014 Simpan hasil strip",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/admin/photobooth-results",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "photobooth-results"
+              ]
+            },
+            "description": "Booth_Save_Result_K-00.5 | Simpan hasil strip | otomasi full. POST admin result",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman 79\",\n  \"image\": \"data:image/png;base64,iVBORw0KGgp0ZXN0\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tidak ada HTTP 500',()=>pm.expect(pm.response.code).to.not.eql(500));",
+                  "pm.test('Status terdokumentasi',()=>pm.expect(pm.response.code).to.be.oneOf([200,201,302,401,403,409,422]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Website e-commerce dan photobooth interaktif **CZEN SHOP** yang telah dikonversi
 
 ### 1. Frontend & Katalog Produk
 - **Halaman Utama (Home)**: Hero banner, showcase 8 produk unggulan, section keunggulan produk/fitur, testimoni ulasan pelanggan dengan rating bintang interaktif, dan footer lengkap.
-- **Katalog Produk (Product Discovery)**: Menampilkan seluruh 23 produk keramik foto dengan fitur pencarian live (*search filter*), pengurutan harga (*low to high / high to low*), status ketersediaan stok & jumlah terjual real-time, serta tombol toggle wishlist ❤️.
+- **Katalog Produk (Product Discovery)**: Menampilkan seluruh produk keramik foto dengan fitur pencarian live (*search filter*), pengurutan harga (*low to high / high to low*), status ketersediaan stok & jumlah terjual real-time, serta tombol toggle wishlist ❤️.
 - **Detail Produk (Product Detail)**: Galeri multi-foto dengan navigasi thumbnail, pemilihan varian warna (Putih, Hitam, Merah, Biru), indikator stok dinamis per varian warna, pengaturan kuantitas, spesifikasi lengkap produk (Bahan, Tampilan, Dimensi, Berat), dan tombol Tambah ke Keranjang.
 
 ### 2. Keranjang & Alur Checkout Lengkap
@@ -52,7 +52,7 @@ Website e-commerce dan photobooth interaktif **CZEN SHOP** yang telah dikonversi
 
 Database bernama `czen` dengan tabel-tabel berikut:
 1. `users` — Data akun pengguna, Google ID, role administrator / user, dan profil.
-2. `products` — Data 23 produk keramik foto, spesifikasi, varian warna, stok, dan penjualan.
+2. `products` — Data produk keramik foto, spesifikasi, varian warna, stok, dan penjualan.
 3. `orders` — Data transaksi pemesanan, item belanja, alamat, ongkir, metode pembayaran, dan status.
 4. `reviews` — Data ulasan & rating bintang pelanggan.
 5. `photobooth_bookings` — Data jadwal booking photobooth pelanggan.
@@ -83,7 +83,7 @@ Database bernama `czen` dengan tabel-tabel berikut:
 ### Cara 1: Menggunakan XAMPP / Laragon & phpMyAdmin
 
 1. **Pindahkan Folder Project**:
-   Pindahkan folder `czen-laravel` ke direktori web server Anda (`htdocs` pada XAMPP atau `www` pada Laragon).
+   Pindahkan folder `czen 2.1` ke direktori web server Anda (`htdocs` pada XAMPP atau `www` pada Laragon).
 
 2. **Import Database di phpMyAdmin**:
    - Buka browser dan akses `http://localhost/phpmyadmin`.
@@ -126,7 +126,7 @@ Database bernama `czen` dengan tabel-tabel berikut:
 ### Cara 2: Menjalankan via Terminal / Command Line
 
 ```bash
-cd /home/user/czen-laravel
+cd /home/user/czen 2.1
 
 # Jalankan migrasi dan seeder database otomatis:
 php artisan migrate:fresh --seed
@@ -140,7 +140,7 @@ php artisan serve --host=0.0.0.0 --port=8000
 ## 📁 Struktur Folder Project
 
 ```
-czen-laravel/
+czen 2.1/
 ├── app/
 │   ├── Http/Controllers/
 │   │   ├── HomeController.php          # Controller Halaman Utama
@@ -198,5 +198,6 @@ czen-laravel/
 ---
 
 © 2026 CZEN SHOP — Designed by AINUN. All Rights Reserved.
-#   C z e n 2 . 1  
+#   C z e n 2 . 1 
+ 
  
